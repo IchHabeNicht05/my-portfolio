@@ -6,7 +6,7 @@ export const ProjectsData = [
     type: 'web',
     title: "Salon U Zuzky",
     slug: "salon-u-zuzky",
-    category: "Web pro služby",
+    category: "Web pro psí salon",
     platform: "React",
     role: "Full-Stack Developer",
     year: "2026",
@@ -195,6 +195,275 @@ export const ProjectsData = [
   {
     id: 6,
     type: 'web',
+    title: "TechStore",
+    category: "E-commerce",
+    platform: "Next.js",
+    role: "Frontend a Backend Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit kompletní moderní full-stack e-shop s elektronikou, který nebude pouze vizuální ukázkou, ale bude obsahovat skutečnou práci s databází, autentizací, košíkem, objednávkami a administračním systémem.",
+
+    solution:
+      "TechStore jsem navrhl jako moderní full-stack e-commerce aplikaci postavenou na Next.js a TypeScriptu. Frontend využívá Tailwind CSS, shadcn/ui a Framer Motion, zatímco backend je řešen pomocí Next.js Route Handlers a REST API. Data jsou ukládána v PostgreSQL databázi spravované pomocí Prisma ORM. Aplikace obsahuje autentizaci, správu produktů, košík, vícekrokový checkout, objednávky, uživatelský účet a samostatnou administraci.",
+
+    features: [
+      "Moderní responzivní e-shop s technologickým designem",
+      "Vyhledávání, filtrování a řazení produktů",
+      "Detailní produktové stránky s variantami a recenzemi",
+      "Plně funkční nákupní košík",
+      "Vícekrokový checkout se simulací platby",
+      "Autentizace a správa uživatelských účtů",
+      "Historie a správa objednávek",
+      "Admin dashboard se statistikami a grafy",
+      "CRUD správa produktů, kategorií a objednávek",
+      "REST API s validací pomocí Zod"
+    ],
+
+    shortDesc:
+      "Moderní full-stack e-commerce aplikace s produkty, košíkem, objednávkami, autentizací a administračním systémem.",
+
+    longDesc:
+      "TechStore je profesionální full-stack e-shop zaměřený na elektroniku a technologické produkty. Projekt simuluje reálnou e-commerce platformu a pokrývá celý proces od procházení produktů přes filtrování a nákup až po správu objednávek. Nepřihlášení uživatelé mohou pracovat s lokálním košíkem, zatímco data přihlášených uživatelů jsou ukládána do databáze. Součástí aplikace je také samostatný administrační dashboard, který umožňuje spravovat produkty, kategorie a objednávky a sledovat základní obchodní statistiky.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Auth.js",
+      "React Hook Form",
+      "Zod",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 100, type: "circle" },
+      { label: "Accessibility", value: 96, type: "circle" },
+      { label: "Best Practices", value: 100, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "2/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/techstore-desktop.png",
+
+    liveLink: "https://tech-store-ten-pink.vercel.app/",
+    githubLink: "#",
+
+    desktopImg: "/techstore-desktop.png",
+    tabletImg: "/techstore-tablet.png",
+    mobileImg: "/techstore-mobile.png",
+  },
+  {
+    id: 7,
+    type: 'web',
+    title: "Brew & Bean",
+    category: "E-commerce",
+    platform: "Next.js",
+    role: "Frontend a Backend Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit prémiový full-stack e-shop pro výběrovou kávu, který propojí moderní e-commerce funkcionalitu s výrazným artisan coffee designem a personalizovaným doporučením produktů.",
+
+    solution:
+      "Brew & Bean jsem vytvořil jako moderní full-stack e-commerce aplikaci postavenou na Next.js a TypeScriptu. PostgreSQL databáze je spravována pomocí Prisma ORM a backend využívá Next.js Route Handlers. Aplikace obsahuje kompletní e-commerce funkcionalitu, uživatelské účty, předplatné kávy, Coffee Finder s recommendation algoritmem a administrační systém pro správu produktů, objednávek a skladu.",
+
+    features: [
+      "Prémiový artisan coffee design",
+      "E-shop s výběrovou kávou a kávovým vybavením",
+      "Detailní informace o původu, odrůdě a zpracování kávy",
+      "Coffee Finder s personalizovaným doporučením",
+      "Kávové předplatné s možností pozastavení a zrušení",
+      "Plně funkční košík a objednávkový systém",
+      "Uživatelský účet s historií objednávek a předplatným",
+      "Admin dashboard s analytikou",
+      "Správa produktů, objednávek, předplatného a skladu",
+      "REST API s validací pomocí Zod"
+    ],
+
+    shortDesc:
+      "Prémiový full-stack e-shop s výběrovou kávou, předplatným a personalizovaným Coffee Finderem.",
+
+    longDesc:
+      "Brew & Bean je moderní full-stack e-commerce aplikace zaměřená na výběrovou kávu. Projekt kombinuje prémiový editorial design s reálnou e-commerce logikou a personalizovanými funkcemi. Uživatelé mohou procházet nabídku kávy, filtrovat produkty podle jejich vlastností, vytvářet objednávky a nastavit si pravidelné předplatné. Součástí projektu je také interaktivní Coffee Finder, který na základě preferencí uživatele doporučuje vhodné produkty. Administrace umožňuje spravovat produkty, objednávky, předplatné a skladové zásoby.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Auth.js",
+      "Zod",
+      "React Hook Form",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 99, type: "circle" },
+      { label: "Accessibility", value: 92, type: "circle" },
+      { label: "Best Practices", value: 96, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "2/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/brew-and-bean-desktop.png",
+
+    liveLink: "https://brew-and-bean-silk.vercel.app/",
+    githubLink: "#",
+
+    desktopImg: "/brew-and-bean-desktop.png",
+    tabletImg: "/brew-and-bean-tablet.png",
+    mobileImg: "/brew-and-bean-mobile.png",
+  },
+  {
+    id: 8,
+    type: 'web',
+    title: "SupportDesk",
+    category: "SaaS aplikace",
+    platform: "Next.js",
+    role: "Frontend a Backend Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit kompletní full-stack ticketovací systém pro zákaznickou podporu s různými uživatelskými rolemi, správou ticketů, konverzacemi a bezpečně řízenými oprávněními.",
+
+    solution:
+      "SupportDesk jsem navrhl jako moderní SaaS aplikaci postavenou na Next.js a TypeScriptu. Backend využívá Next.js Route Handlers, PostgreSQL a Prisma ORM. Aplikace obsahuje autentizaci, autorizaci podle uživatelských rolí, kompletní správu ticketů a konverzace mezi zákazníky a support agenty. Všechny důležité operace jsou validovány pomocí Zod a přístup k datům je omezen podle oprávnění uživatele.",
+
+    features: [
+      "Autentizace a autorizace podle uživatelských rolí",
+      "Vytváření a správa zákaznických ticketů",
+      "Konverzace mezi zákazníkem a support agentem",
+      "Přiřazování ticketů jednotlivým agentům",
+      "Správa statusů a priorit ticketů",
+      "Pokročilé filtrování a vyhledávání ticketů",
+      "Dashboard se statistikami a přehledem aktivity",
+      "Role Customer, Support Agent a Admin",
+      "REST API s validací pomocí Zod",
+      "Bezpečná práce s PostgreSQL databází"
+    ],
+
+    shortDesc:
+      "Moderní full-stack SaaS ticketovací systém pro efektivní správu zákaznické podpory.",
+
+    longDesc:
+      "SupportDesk je moderní full-stack SaaS aplikace určená pro správu zákaznické podpory a komunikace prostřednictvím ticketovacího systému. Zákazníci mohou vytvářet tickety, sledovat jejich stav, komunikovat se support týmem a uzavírat vyřešené požadavky. Support agenti mohou tickety spravovat, odpovídat na zprávy, měnit jejich priority a statusy. Administrátoři mají navíc přístup ke správě uživatelů, agentů a statistikám. Aplikace využívá role-based access control pro bezpečné omezení přístupu k jednotlivým funkcím a datům.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Zod",
+      "Next.js Route Handlers",
+      "Auth.js",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 100, type: "circle" },
+      { label: "Accessibility", value: 93, type: "circle" },
+      { label: "Best Practices", value: 100, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "2/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/supportdesk-desktop.png",
+
+    liveLink: "https://support-desk-lyart-phi.vercel.app/",
+    githubLink: "#",
+
+    desktopImg: "/supportdesk-desktop.png",
+    tabletImg: "/supportdesk-tablet.png",
+    mobileImg: "/supportdesk-mobile.png",
+  },
+  {
+    id: 9,
+    type: 'web',
+    title: "PetMarket",
+    category: "E-commerce",
+    platform: "Next.js",
+    role: "Frontend a Backend Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit moderní full-stack e-shop pro domácí mazlíčky s personalizovaným doporučením produktů podle profilu konkrétního zvířete.",
+
+    solution:
+      "PetMarket jsem navrhl jako kompletní full-stack e-commerce aplikaci postavenou na Next.js a TypeScriptu. Backend využívá Next.js Route Handlers, PostgreSQL a Prisma ORM. Kromě klasické e-commerce funkcionality obsahuje aplikace vlastní Pet Profile systém a recommendation engine, který doporučuje produkty podle typu zvířete, věku a velikosti.",
+
+    features: [
+      "Moderní a hravý e-commerce design",
+      "Výběr produktů podle typu domácího mazlíčka",
+      "Kompletní produktový katalog a filtrování",
+      "Personalizované Pet Profiles",
+      "Doporučení produktů podle vlastností mazlíčka",
+      "Databázový košík pro přihlášené uživatele",
+      "Vícekrokový checkout se simulací platby",
+      "Uživatelský účet s adresami a historií objednávek",
+      "Admin dashboard se správou produktů a skladu",
+      "REST API s autorizací a Zod validací"
+    ],
+
+    shortDesc:
+      "Moderní full-stack e-shop pro domácí mazlíčky s personalizovanými doporučeními produktů.",
+
+    longDesc:
+      "PetMarket je moderní full-stack e-commerce aplikace zaměřená na produkty pro psy, kočky a další domácí mazlíčky. Kromě klasického nákupního procesu nabízí unikátní funkci Pet Profile, kde si uživatel může vytvořit profil svého mazlíčka včetně typu zvířete, plemene, věku a velikosti. Recommendation systém následně využívá tyto informace k doporučení relevantních produktů. Součástí projektu je také kompletní správa objednávek, zákazníků, produktů, kategorií a skladových zásob prostřednictvím administračního dashboardu.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Auth.js",
+      "Zod",
+      "React Hook Form",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 100, type: "circle" },
+      { label: "Accessibility", value: 95, type: "circle" },
+      { label: "Best Practices", value: 100, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "2/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/pet-market-desktop.png",
+
+    liveLink: "https://pet-market-six.vercel.app/",
+    githubLink: "#",
+
+    desktopImg: "/pet-market-desktop.png",
+    tabletImg: "/pet-market-tablet.png",
+    mobileImg: "/pet-market-mobile.png",
+  },
+  {
+    id: 10,
+    type: 'web',
     title: "CineVibe - Filmový Match",
     category: "Zábavná aplikace",
     platform: "Next.js",
@@ -222,7 +491,75 @@ export const ProjectsData = [
     mobileImg: "/cinevibe-mobile.png",
   },
   {
-    id: 7,
+    id: 11,
+    type: 'web',
+    title: "UrbanWear",
+    category: "E-commerce",
+    platform: "Next.js",
+    role: "Frontend a Backend Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit kompletní full-stack fashion e-shop s výrazně odlišným vizuálním stylem od technologického e-shopu a zároveň implementovat reálnou e-commerce logiku včetně produktových variant, skladu, wishlistu, košíku a objednávek.",
+
+    solution:
+      "UrbanWear jsem navrhl jako moderní full-stack e-commerce aplikaci postavenou na Next.js a TypeScriptu. Frontend využívá fashion editorial design s velkými fotografiemi, výraznou typografií, asymetrickými sekcemi a minimalistickým layoutem. Backend je propojen s PostgreSQL databází pomocí Prisma ORM a zajišťuje správu produktů, variant, skladu, wishlistů, košíků a objednávek. Aplikace obsahuje autentizaci, autorizaci podle rolí a administrační systém.",
+
+    features: [
+      "Fashion editorial design s unikátním vizuálním stylem",
+      "Produktový katalog s velikostmi a barevnými variantami",
+      "Detailní produktové stránky s image galerií",
+      "Wishlist ukládaný do databáze",
+      "Moderní slide-in nákupní košík",
+      "Vícekrokový checkout se simulací platby",
+      "Automatická aktualizace skladového množství po objednávce",
+      "Správa uživatelského profilu, adres a objednávek",
+      "Admin panel pro správu produktů a skladu",
+      "Role-based access control a zabezpečené API"
+    ],
+
+    shortDesc:
+      "Moderní full-stack fashion e-shop zaměřený na streetwear s produkty, variantami, wishlistem, košíkem a administračním systémem.",
+
+    longDesc:
+      "UrbanWear je profesionální full-stack e-commerce aplikace zaměřená na streetwear a urban fashion. Projekt kombinuje výrazný fashion editorial design s reálnou backendovou logikou. Uživatelé mohou procházet kolekce, vybírat velikosti a barvy produktů, ukládat oblíbené produkty do wishlistu a dokončit objednávku prostřednictvím vícekrokového checkoutu. Po vytvoření objednávky systém uloží data do databáze a aktualizuje skladové množství. Součástí aplikace je také administrační panel pro správu produktů, variant, skladu, objednávek a zákazníků.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Auth.js",
+      "Zod",
+      "React Hook Form",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 99, type: "circle" },
+      { label: "Accessibility", value: 98, type: "circle" },
+      { label: "Best Practices", value: 100, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "2/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/urbanwear-desktop.png",
+
+    liveLink: "https://urban-wear-seven.vercel.app/",
+    githubLink: "#",
+
+    desktopImg: "/urbanwear-desktop.png",
+    tabletImg: "/urbanwear-tablet.png",
+    mobileImg: "/urbanwear-mobile.png",
+  },
+  {
+    id: 12,
     type: 'web',
     title: "Flow - Instalatérské služby",
     category: "Web pro instalatéry",
@@ -251,7 +588,7 @@ export const ProjectsData = [
     mobileImg: "/flow-instalater-mobile.png",
   },
   {
-    id: 8,
+    id: 13,
     type: 'web',
     title: "Topenářství - Therma Warmth Engineered",
     category: "Web pro topenářství",
@@ -280,7 +617,7 @@ export const ProjectsData = [
     mobileImg: "/therma-mobile.png",
   },
   {
-    id: 9,
+    id: 14,
     type: 'web',
     title: "MONOLIT STAVBY",
     category: "Web pro stavební firmu",
@@ -309,7 +646,7 @@ export const ProjectsData = [
     mobileImg: "/monolit-mobile.png",
   },
   {
-    id: 10,
+    id: 15,
     type: 'web',
     title: "Truhlářství Krčil",
     category: "Web pro řemeslníky",
@@ -338,7 +675,7 @@ export const ProjectsData = [
     mobileImg: "/truhlarstvi-mobile.png",
   },
   {
-    id: 11,
+    id: 16,
     type: 'web',
     title: "Motus - Autoservis",
     category: "Web pro autoservis",
@@ -367,7 +704,7 @@ export const ProjectsData = [
     mobileImg: "/motus-mobile.png",
   },
   {
-    id: 12,
+    id: 17,
     type: 'web',
     title: "Verde Studio - Zahradní architektura",
     category: "Web pro zahradnické služby",
@@ -396,7 +733,7 @@ export const ProjectsData = [
     mobileImg: "/verde-mobile.png",
   },
   {
-    id: 13,
+    id: 18,
     type: 'web',
     title: "Tidy - Úklidová služba",
     category: 'Web pro úlidovou službu',
@@ -425,7 +762,7 @@ export const ProjectsData = [
     mobileImg: "/tidy-mobile.png",
   },
   {
-    id: 14,
+    id: 19,
     type: 'web',
     title: 'Roof North',
     category: 'Web pro pokrývačství střech',

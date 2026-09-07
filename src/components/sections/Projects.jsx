@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Layers, Layout, Server, Cloud, Video, ArrowRight, Star } from 'lucide-react';
+import { Layers, Layout, Server, Cloud, ShoppingBag, Video, ArrowRight, Star } from 'lucide-react';
 import { ProjectsData } from '../../data/projectsData';
 import ScrollReveal from '../ui/RevealOnScroll';
 import './Projects.css';
 
+// Konfigurace záložek
 const TABS = [
   { id: 'all', label: 'Všechny projekty', icon: Layers },
   { id: 'frontend', label: 'Frontend', icon: Layout },
   { id: 'backend', label: 'Backend', icon: Server },
   { id: 'saas', label: 'SaaS aplikace', icon: Cloud },
+  { id: 'ecommerce', label: 'E-commerce', icon: ShoppingBag },
   { id: 'video', label: 'Video & Motion', icon: Video },
 ];
 
@@ -17,7 +19,7 @@ const Projects = () => {
   const [activeTab, setActiveTab] = useState('all');
   const navigate = useNavigate();
 
-  // Chytrá filtrační logika adaptovaná na strukturu tvojich dat
+  // Filtrační logika rozšířená o e-commerce
   const matchesFilter = (project, tab) => {
     if (tab === 'all') return true;
 
@@ -38,6 +40,16 @@ const Projects = () => {
 
       case 'saas':
         return category.includes('saas') || type === 'saas';
+
+      case 'ecommerce': {
+        const ecommerceKeywords = ['e-shop', 'eshop', 'e-commerce', 'ecommerce', 'obchod'];
+        const ecommerceTechKeywords = ['stripe', 'shopify', 'woocommerce', 'snipcart', 'medusa'];
+        
+        const hasCategoryMatch = ecommerceKeywords.some(kw => category.includes(kw));
+        const hasTechMatch = tech.some(t => ecommerceTechKeywords.some(kw => t.includes(kw)));
+
+        return type === 'ecommerce' || hasCategoryMatch || hasTechMatch;
+      }
 
       case 'video':
         return type === 'video' || category.includes('video') || category.includes('střih');
