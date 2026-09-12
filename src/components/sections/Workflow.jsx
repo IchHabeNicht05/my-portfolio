@@ -1,10 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Sparkles, ArrowRight, MessageCircle, Zap, ShieldCheck } from 'lucide-react';
 import ScrollReveal from '../ui/RevealOnScroll';
+import InquiryModal from './InquiryModal';
 import { steps } from '../../data/stepData';
 import './Workflow.css';
 
 const Workflow = ({ onOpenInquiry }) => {
+  const [isInquiryOpen, setIsInquiryOpen] = useState(false);
+
+  const handleOpenModal = () => {
+    if (onOpenInquiry) {
+      onOpenInquiry();
+    } else {
+      setIsInquiryOpen(true);
+    }
+  };
+
   return (
     <section id="workflow" className="workflow-section">
       {/* Ambientní fialovo-jantarová záře na pozadí */}
@@ -15,7 +26,6 @@ const Workflow = ({ onOpenInquiry }) => {
         {/* HLAVIČKA SEKCE */}
         <ScrollReveal direction="up" delay={0.1}>
           <div className="workflow-header-pro">
-            
             <h2 className="workflow-title-pro">
               Jak probíhá <span className="ember-text-gradient">spolupráce</span>
             </h2>
@@ -79,7 +89,7 @@ const Workflow = ({ onOpenInquiry }) => {
             </div>
 
             <button 
-              onClick={onOpenInquiry || (() => window.location.hash = '#kontakt')} 
+              onClick={handleOpenModal} 
               className="btn-service-pro btn-ember-primary btn-cta-fixed"
             >
               <span>Konzultovat projekt</span>
@@ -89,6 +99,8 @@ const Workflow = ({ onOpenInquiry }) => {
         </ScrollReveal>
 
       </div>
+
+      <InquiryModal isOpen={isInquiryOpen} onClose={() => setIsInquiryOpen(false)} />
     </section>
   );
 };

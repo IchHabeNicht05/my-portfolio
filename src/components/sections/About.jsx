@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { STATS } from '../../data/statsData';
 import ScrollReveal from '../ui/RevealOnScroll';
 import './About.css';
@@ -6,6 +6,72 @@ import {
   ArrowRight, FileText, CheckCircle, 
   Terminal, Zap, Globe, Gauge
 } from 'lucide-react';
+
+// Pomocná komponenta pro animaci čísel při skrolování
+const AnimatedNumber = ({ value, duration = 2000 }) => {
+  const [displayValue, setDisplayValue] = useState('0');
+  const ref = useRef(null);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+
+          // Extrakce předpony, čísla a přípony (např. "> 99%" -> prefix: "> ", num: 99, suffix: "%")
+          const match = String(value).match(/^([^0-9.,]*)([0-9.,]+)(.*)$/);
+          if (!match) {
+            setDisplayValue(value);
+            return;
+          }
+
+          const prefix = match[1] || '';
+          const rawNumStr = match[2].replace(',', '.');
+          const suffix = match[3] || '';
+          const targetNum = parseFloat(rawNumStr);
+          const isDecimal = rawNumStr.includes('.');
+          const decimalPlaces = isDecimal ? rawNumStr.split('.')[1].length : 0;
+
+          let startTime = null;
+
+          const animate = (currentTime) => {
+            if (!startTime) startTime = currentTime;
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+
+            // Easing funkce: easeOutExpo (rychlý start, jemné dojezdy)
+            const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            const currentNum = targetNum * easeProgress;
+
+            const formattedNum = isDecimal
+              ? currentNum.toFixed(decimalPlaces)
+              : Math.floor(currentNum).toString();
+
+            setDisplayValue(`${prefix}${formattedNum}${suffix}`);
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              setDisplayValue(value); // Ujištění, že na konci zůstane přesný text
+            }
+          };
+
+          requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [value, duration, hasAnimated]);
+
+  return <span ref={ref}>{displayValue}</span>;
+};
 
 const About = () => {
   return (
@@ -125,12 +191,14 @@ const About = () => {
 
           </div>
 
-          {/* STATISTIKY S TAKTILNÍM ODDĚLOVAČEM */}
+          {/* STATISTIKY S ANIMACÍ ČÍSEL */}
           <div className="stats-wrapper-pro">
             <div className="stats-grid-pro">
               {STATS.map((stat) => (
                 <div key={stat.id} className="stat-card-pro">
-                  <h3 className="stat-num">{stat.number}</h3>
+                  <h3 className="stat-num">
+                    <AnimatedNumber value={stat.number} duration={2200} />
+                  </h3>
                   <p className="stat-txt">{stat.label}</p>
                 </div>
               ))}

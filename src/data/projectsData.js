@@ -92,6 +92,77 @@ export const ProjectsData = [
   {
     id: 4,
     type: 'web',
+    title: "AuthForge",
+    category: "Developer Infrastructure",
+    platform: "Next.js",
+    role: "Full-Stack Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit developer-focused authentication platformu poskytující bezpečnou autentizaci, správu sessions, RBAC, organizations, API keys a audit logging v architektuře připomínající moderní authentication services.",
+
+    solution:
+      "AuthForge jsem navrhl jako komplexní full-stack authentication platformu postavenou na Next.js a TypeScriptu. Backend využívá PostgreSQL s Prisma ORM a Next.js Route Handlers. Platforma implementuje email/password autentizaci, OAuth, session management, 2FA pomocí TOTP, RBAC, organizations, API keys a bezpečnostní audit logy. Důraz byl kladen na bezpečné ukládání credentials, validaci vstupů, session revocation, token rotation a oddělení citlivých secrets od aplikačního kódu.",
+
+    features: [
+      "Email/password authentication",
+      "Google a GitHub OAuth",
+      "Email verification a password recovery",
+      "Secure session management a session revocation",
+      "Two-factor authentication pomocí TOTP",
+      "QR setup a backup recovery codes",
+      "Organizations a role-based access control",
+      "API key management s bezpečným hashováním secrets",
+      "Security events a audit logging",
+      "Developer dashboard a API documentation",
+      "Demo application s ukázkovou integrací AuthForge API",
+      "REST API s validací pomocí Zod"
+    ],
+
+    shortDesc:
+      "Developer-focused authentication platforma pro bezpečnou autentizaci, sessions, RBAC, API keys a audit logging.",
+
+    longDesc:
+      "AuthForge je komplexní full-stack authentication platforma vytvořená jako technicky náročná portfolio ukázka. Projekt simuluje infrastrukturu moderní authentication služby a řeší autentizaci, autorizaci i bezpečnostní workflow na úrovni backendu. Uživatelé mohou využívat email/password login, OAuth, 2FA a správu aktivních sessions. Developer dashboard umožňuje vytvářet applications, API keys a organizations, zatímco audit log zaznamenává důležité bezpečnostní události. Součástí projektu je také ukázková aplikace demonstrující integraci AuthForge API.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Auth.js",
+      "Zod",
+      "Argon2",
+      "JWT",
+      "Lucide Icons",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 100, type: "circle" },
+      { label: "Accessibility", value: 98, type: "circle" },
+      { label: "Best Practices", value: 100, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "2/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/authforge-desktop.png",
+
+    liveLink: "https://auth-forge-omega.vercel.app/",
+    githubLink: "#",
+
+    desktopImg: "/authforge-desktop.png",
+    tabletImg: "/authforge-tablet.png",
+    mobileImg: "/authforge-mobile.png",
+  },
+  {
+    id: 5,
+    type: 'web',
     title: "ClientFlow",
     category: "SaaS aplikace",
     platform: "Next.js",
@@ -131,7 +202,7 @@ export const ProjectsData = [
     mobileImg: "/ClientFlow-mobile.png",
   },
   {
-    id: 5,
+    id: 6,
     type: 'web',
     title: "BookingOS",
     category: "SaaS aplikace",
@@ -193,7 +264,7 @@ export const ProjectsData = [
     mobileImg: "/bookingos-mobile.png",
   },
   {
-    id: 6,
+    id: 7,
     type: 'web',
     title: "TechStore",
     category: "E-commerce",
@@ -261,7 +332,7 @@ export const ProjectsData = [
     mobileImg: "/techstore-mobile.png",
   },
   {
-    id: 7,
+    id: 8,
     type: 'web',
     title: "Brew & Bean",
     category: "E-commerce",
@@ -328,7 +399,7 @@ export const ProjectsData = [
     mobileImg: "/brew-and-bean-mobile.png",
   },
   {
-    id: 8,
+    id: 9,
     type: 'web',
     title: "SupportDesk",
     category: "SaaS aplikace",
@@ -394,7 +465,7 @@ export const ProjectsData = [
     mobileImg: "/supportdesk-mobile.png",
   },
   {
-    id: 9,
+    id: 10,
     type: 'web',
     title: "PetMarket",
     category: "E-commerce",
@@ -462,7 +533,7 @@ export const ProjectsData = [
     mobileImg: "/pet-market-mobile.png",
   },
   {
-    id: 10,
+    id: 11,
     type: 'web',
     title: "CineVibe - Filmový Match",
     category: "Zábavná aplikace",
@@ -491,7 +562,7 @@ export const ProjectsData = [
     mobileImg: "/cinevibe-mobile.png",
   },
   {
-    id: 11,
+    id: 12,
     type: 'web',
     title: "UrbanWear",
     category: "E-commerce",
@@ -559,7 +630,7 @@ export const ProjectsData = [
     mobileImg: "/urbanwear-mobile.png",
   },
   {
-    id: 12,
+    id: 13,
     type: 'web',
     title: "Flow - Instalatérské služby",
     category: "Web pro instalatéry",
@@ -588,7 +659,7 @@ export const ProjectsData = [
     mobileImg: "/flow-instalater-mobile.png",
   },
   {
-    id: 13,
+    id: 14,
     type: 'web',
     title: "Topenářství - Therma Warmth Engineered",
     category: "Web pro topenářství",
@@ -617,7 +688,7 @@ export const ProjectsData = [
     mobileImg: "/therma-mobile.png",
   },
   {
-    id: 14,
+    id: 15,
     type: 'web',
     title: "MONOLIT STAVBY",
     category: "Web pro stavební firmu",
@@ -646,7 +717,7 @@ export const ProjectsData = [
     mobileImg: "/monolit-mobile.png",
   },
   {
-    id: 15,
+    id: 16,
     type: 'web',
     title: "Truhlářství Krčil",
     category: "Web pro řemeslníky",
@@ -675,7 +746,7 @@ export const ProjectsData = [
     mobileImg: "/truhlarstvi-mobile.png",
   },
   {
-    id: 16,
+    id: 17,
     type: 'web',
     title: "Motus - Autoservis",
     category: "Web pro autoservis",
@@ -704,7 +775,7 @@ export const ProjectsData = [
     mobileImg: "/motus-mobile.png",
   },
   {
-    id: 17,
+    id: 18,
     type: 'web',
     title: "Verde Studio - Zahradní architektura",
     category: "Web pro zahradnické služby",
@@ -733,7 +804,7 @@ export const ProjectsData = [
     mobileImg: "/verde-mobile.png",
   },
   {
-    id: 18,
+    id: 19,
     type: 'web',
     title: "Tidy - Úklidová služba",
     category: 'Web pro úlidovou službu',
@@ -762,7 +833,7 @@ export const ProjectsData = [
     mobileImg: "/tidy-mobile.png",
   },
   {
-    id: 19,
+    id: 20,
     type: 'web',
     title: 'Roof North',
     category: 'Web pro pokrývačství střech',
