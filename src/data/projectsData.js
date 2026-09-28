@@ -635,7 +635,7 @@ export const ProjectsData = [
 
     image: "/hireflow-desktop.png",
 
-    liveLink: "#",
+    liveLink: "https://hire-flow-pi.vercel.app/",
     githubLink: "#",
 
     desktopImg: "/hireflow-desktop.png",
