@@ -93,7 +93,7 @@ export const ProjectsData = [
     id: 4,
     type: 'web',
     title: "AuthForge",
-    category: "Developer Infrastructure",
+    category: "Security",
     platform: "Next.js",
     role: "Full-Stack Developer",
     year: "2026",
@@ -564,6 +564,87 @@ export const ProjectsData = [
   {
     id: 12,
     type: 'web',
+    title: "HireFlow",
+    category: "B2B SaaS",
+    platform: "Next.js",
+    role: "Full-Stack Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit profesionální B2B recruitment platformu, která firmám umožní spravovat pracovní pozice, kandidáty, hiring pipeline, pohovory a týmovou spolupráci v jednom centralizovaném prostředí.",
+
+    solution:
+      "HireFlow jsem navrhl jako komplexní full-stack ATS platformu pro firmy a recruitment týmy. Aplikace využívá Next.js, TypeScript, PostgreSQL a Prisma a poskytuje kompletní workflow od vytvoření pracovní pozice přes správu kandidátů až po pohovory a hiring. Součástí je Kanban hiring pipeline s drag & drop přesouváním kandidátů, týmové notes, interview scorecards, email abstraction, analytický dashboard a role-based access control. Data jsou izolována na úrovni organizace a backend využívá Zod validaci a server-side authorization.",
+
+    features: [
+      "Company workspace a správa organizace",
+      "Role Owner, Admin, Recruiter, Hiring Manager a Interviewer",
+      "Správa oddělení, členů týmu a oprávnění",
+      "Vytváření a správa pracovních pozic",
+      "Candidate profiles s CV, skills, zkušenostmi a odkazy",
+      "CV upload abstraction připravená pro storage provider",
+      "Kanban hiring pipeline s drag & drop",
+      "Applied, Screening, Interview, Technical Interview, Final Interview, Offer, Hired a Rejected stages",
+      "Interview scheduling a management",
+      "Interview scorecards a hodnocení kandidátů",
+      "Interní candidate notes pro recruitment tým",
+      "Activity log všech důležitých změn",
+      "Email system abstraction s development mock providerem",
+      "Email templates pro application, interview, rejection a offer",
+      "Recruitment analytics a profesionální dashboard",
+      "Time to hire a conversion rate statistiky",
+      "Candidates by source a pipeline distribution",
+      "Organization isolation a role-based authorization",
+      "REST API pomocí Next.js Route Handlers",
+      "Validace formulářů pomocí Zod a React Hook Form"
+    ],
+
+    shortDesc:
+      "Moderní B2B ATS platforma pro správu pracovních pozic, kandidátů, pohovorů a kompletního hiring procesu.",
+
+    longDesc:
+      "HireFlow je moderní full-stack recruitment platforma vytvořená jako ukázka komplexního B2B SaaS produktu. Platforma umožňuje firmám vytvářet pracovní pozice, spravovat kandidáty a organizovat celý hiring proces prostřednictvím Kanban pipeline. Recruitment týmy mohou plánovat pohovory, používat strukturované scorecards, přidávat interní notes a sledovat historii aktivit jednotlivých kandidátů. Dashboard poskytuje přehled o otevřených pozicích, počtu kandidátů, pohovorech, hires, time to hire, zdrojích kandidátů a konverzích. Backend je postavený na PostgreSQL a Prisma s důrazem na bezpečnost, organization isolation, RBAC a validaci API vstupů.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Auth.js",
+      "Zod",
+      "React Hook Form",
+      "Next.js Route Handlers",
+      "Recharts",
+      "Lucide Icons",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 96, type: "circle" },
+      { label: "Accessibility", value: 98, type: "circle" },
+      { label: "Best Practices", value: 100, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "2/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/hireflow-desktop.png",
+
+    liveLink: "#",
+    githubLink: "#",
+
+    desktopImg: "/hireflow-desktop.png",
+    tabletImg: "/hireflow-tablet.png",
+    mobileImg: "/hireflow-mobile.png",
+  },
+  {
+    id: 13,
+    type: 'web',
     title: "UrbanWear",
     category: "E-commerce",
     platform: "Next.js",
@@ -630,7 +711,7 @@ export const ProjectsData = [
     mobileImg: "/urbanwear-mobile.png",
   },
   {
-    id: 13,
+    id: 14,
     type: 'web',
     title: "Flow - Instalatérské služby",
     category: "Web pro instalatéry",
@@ -659,7 +740,7 @@ export const ProjectsData = [
     mobileImg: "/flow-instalater-mobile.png",
   },
   {
-    id: 14,
+    id: 15,
     type: 'web',
     title: "Topenářství - Therma Warmth Engineered",
     category: "Web pro topenářství",
@@ -688,7 +769,7 @@ export const ProjectsData = [
     mobileImg: "/therma-mobile.png",
   },
   {
-    id: 15,
+    id: 16,
     type: 'web',
     title: "MONOLIT STAVBY",
     category: "Web pro stavební firmu",
@@ -717,7 +798,7 @@ export const ProjectsData = [
     mobileImg: "/monolit-mobile.png",
   },
   {
-    id: 16,
+    id: 17,
     type: 'web',
     title: "Truhlářství Krčil",
     category: "Web pro řemeslníky",
@@ -746,7 +827,7 @@ export const ProjectsData = [
     mobileImg: "/truhlarstvi-mobile.png",
   },
   {
-    id: 17,
+    id: 18,
     type: 'web',
     title: "Motus - Autoservis",
     category: "Web pro autoservis",
@@ -775,7 +856,7 @@ export const ProjectsData = [
     mobileImg: "/motus-mobile.png",
   },
   {
-    id: 18,
+    id: 19,
     type: 'web',
     title: "Verde Studio - Zahradní architektura",
     category: "Web pro zahradnické služby",
@@ -804,7 +885,7 @@ export const ProjectsData = [
     mobileImg: "/verde-mobile.png",
   },
   {
-    id: 19,
+    id: 20,
     type: 'web',
     title: "Tidy - Úklidová služba",
     category: 'Web pro úlidovou službu',
@@ -833,7 +914,7 @@ export const ProjectsData = [
     mobileImg: "/tidy-mobile.png",
   },
   {
-    id: 20,
+    id: 21,
     type: 'web',
     title: 'Roof North',
     category: 'Web pro pokrývačství střech',
