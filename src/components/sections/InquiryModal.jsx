@@ -46,8 +46,6 @@ const InquiryModal = ({ isOpen, onClose }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const DISCORD_WEBHOOK_URL = import.meta.env.VITE_DISCORD_WEBHOOK_URL;
 
     const discordMessage = {
       embeds: [{
@@ -67,16 +65,16 @@ const InquiryModal = ({ isOpen, onClose }) => {
     };
 
     try {
-      if (DISCORD_WEBHOOK_URL) {
-        await fetch(DISCORD_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(discordMessage)
-        });
-      } else {
-        console.warn("Discord Webhook URL chybí v souboru .env");
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(discordMessage)
+      });
+
+      if (!response.ok) {
+        throw new Error('Chyba při odesílání na server');
       }
-      
+
       setSubmitted(true);
     } catch (error) {
       console.error("Chyba při odesílání poptávky", error);
