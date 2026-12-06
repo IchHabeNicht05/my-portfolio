@@ -942,6 +942,87 @@ export const ProjectsData = [
     tabletImg: "/roof-tablet.png",
     mobileImg: "/roof-mobile.png",
   },
+    {
+    id: 22,
+    type: 'web',
+    title: "GameVault",
+    category: "Gaming platforma",
+    platform: "Next.js",
+    role: "Full-Stack Developer",
+    year: "2026",
+
+    challenge:
+      "Vytvořit moderní full-stack gaming platformu, která nepůsobí jako databáze her, ale jako skutečný produkt: s cinematic vizuálem, 3D scénou řízenou scrollem, sociální vrstvou a reálnou prací s databází, autentizací a oprávněními.",
+
+    solution:
+      "GameVault jsem navrhl jako komplexní full-stack aplikaci postavenou na Next.js a TypeScriptu. Backend využívá PostgreSQL (Neon) s Prisma ORM a REST API vytvořené pomocí Next.js Route Handlers. Herní katalog se synchronizuje z veřejného RAWG API do vlastní databáze, takže aplikace za běhu nezávisí na externí službě. Úvodní sekce obsahuje 3D scénu v React Three Fiber, jejíž kamera, rotace i prstence reagují na scroll a pohyb myši. Scéna je device-aware, na slabších zařízeních automaticky snižuje rozlišení a počet částic a respektuje prefers-reduced-motion. Autentizace běží přes Auth.js s rolemi USER, MODERATOR a ADMIN, vstupy validuje Zod a veřejné endpointy chrání rate limiting.",
+
+    features: [
+      "Cinematic hero s 3D scénou v React Three Fiber řízenou scrollem a myší",
+      "Device-aware 3D (adaptivní DPR, počet částic a stíny) s podporou reduced motion",
+      "Herní katalog synchronizovaný z RAWG API",
+      "Detail hry s trailerem, asymetrickou galerií screenshotů a lightboxem",
+      "Knihovna her se stavy Playing, Completed, Backlog a progress trackingem 0–100 %",
+      "Wishlist, hodnocení 1–10 a recenze se spoiler tagem",
+      "Lajky a komentáře u recenzí",
+      "Follow systém a activity feed komunity",
+      "Gaming profil se statistikami a grafy v Recharts",
+      "Achievement systém ve stylu sběratelských karet s tiery Bronze až Platinum",
+      "Command Search přes ⌘K / Ctrl+K s live výsledky a klávesovou navigací",
+      "Vyhledávání a filtrování podle žánru, platformy a roku vydání",
+      "Admin panel s moderací uživatelů, recenzí a nahlášení",
+      "Role-based access control a ochrana API endpointů",
+      "Rate limiting citlivých endpointů",
+      "REST API s validací pomocí Zod"
+    ],
+
+    shortDesc:
+      "Cinematic gaming platforma s 3D úvodem, herní knihovnou, recenzemi, achievementy a sociální komunitou.",
+
+    longDesc:
+      "GameVault je full-stack gaming platforma vytvořená jako technicky náročná ukázka produktu, který spojuje cinematic design, 3D a komunitní funkce. Uživatelé mohou objevovat hry, budovat si knihovnu s procentuálním postupem, hodnotit tituly, psát recenze a sledovat ostatní hráče. Každý profil obsahuje statistiky, oblíbený žánr, průměrné hodnocení a odemčené achievementy. Úvodní stránka je postavená jako scroll-driven cesta do 3D trezoru, kde se kamera propadá do scény a odhaluje jednotlivé kapitoly příběhu. Za rozhraním stojí PostgreSQL databáze s Prisma ORM, rozdělená autentizace pro Edge middleware a Node.js runtime, role-based oprávnění a administrace s moderací obsahu.",
+
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Radix UI",
+      "Framer Motion",
+      "Three.js",
+      "React Three Fiber",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Auth.js",
+      "Zod",
+      "React Hook Form",
+      "Recharts",
+      "Upstash Redis",
+      "RAWG API",
+      "Lucide Icons",
+      "Neon",
+      "Vercel"
+    ],
+
+    metrics: [
+      { label: "Performance", value: 95, type: "circle" },
+      { label: "Accessibility", value: 87, type: "circle" },
+      { label: "Best Practices", value: 100, type: "circle" },
+      { label: "SEO", value: 100, type: "circle" },
+      { label: "Agentic Browsing", value: "1/2", type: "pill" }
+    ],
+
+    hasMultiDevice: true,
+
+    image: "/gamevault-desktop.png",
+
+    liveLink: "https://game-vault-rho-six.vercel.app/",
+    githubLink: "https://github.com/IchHabeNicht05/GameVault",
+
+    desktopImg: "/gamevault-desktop.png",
+    tabletImg: "/gamevault-tablet.png",
+    mobileImg: "/gamevault-mobile.png",
+  },
   {
     id: 'video-1',
     type: 'video',
