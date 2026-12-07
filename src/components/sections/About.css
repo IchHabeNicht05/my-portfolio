@@ -132,6 +132,10 @@
   flex-wrap: wrap;
 }
 
+.btn-raycast-primary {
+  text-decoration: none;
+}
+
 /* KARTA 2: TERMINAL / SYNTAX OKNO */
 .bento-code {
   grid-column: span 5;

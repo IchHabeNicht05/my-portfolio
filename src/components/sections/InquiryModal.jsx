@@ -50,7 +50,7 @@ const InquiryModal = ({ isOpen, onClose }) => {
     const discordMessage = {
       embeds: [{
         title: "💼 Nová poptávka z portfolia!",
-        color: 16743001, // Ember Orange tone (#FF7A59)
+        color: 16743001,
         fields: [
           { name: "👤 Jméno", value: formData.name, inline: true },
           { name: "✉️ Email", value: formData.email, inline: true },
