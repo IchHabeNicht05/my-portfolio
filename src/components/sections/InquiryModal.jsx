@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
-import { X, ArrowRight, ArrowLeft, CheckCircle2, Send } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { X, ArrowRight, ArrowLeft, CheckCircle2, Send, Loader2 } from 'lucide-react';
 import './InquiryModal.css';
 
 const InquiryModal = ({ isOpen, onClose }) => {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     serviceType: '',
     scope: '',
@@ -15,11 +16,10 @@ const InquiryModal = ({ isOpen, onClose }) => {
     note: ''
   });
 
-  if (!isOpen) return null;
-
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setStep(1);
     setSubmitted(false);
+    setIsSubmitting(false);
     setFormData({
       serviceType: '',
       scope: '',
@@ -30,22 +30,43 @@ const InquiryModal = ({ isOpen, onClose }) => {
       note: ''
     });
     onClose();
-  };
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') handleClose();
+    };
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, handleClose]);
+
+  if (!isOpen) return null;
 
   const handleSelect = (field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const nextStep = () => setStep(prev => prev + 1);
-  const prevStep = () => setStep(prev => prev - 1);
+  const nextStep = () => setStep((prev) => prev + 1);
+  const prevStep = () => setStep((prev) => prev - 1);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
 
     const discordMessage = {
       embeds: [{
@@ -79,34 +100,32 @@ const InquiryModal = ({ isOpen, onClose }) => {
     } catch (error) {
       console.error("Chyba při odesílání poptávky", error);
       alert("Něco se nepovedlo, zkuste to prosím znovu.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="im-overlay">
-      <div className="im-container">
-        
-        {/* Zavírací tlačítko */}
+    <div className="im-overlay" onClick={handleClose}>
+      <div className="im-container" onClick={(e) => e.stopPropagation()}>
         <button className="im-close-btn" onClick={handleClose} aria-label="Zavřít">
           <X size={18} />
         </button>
 
         {!submitted ? (
           <div className="im-content">
-            {/* Indikátor pokroku */}
             <div className="im-progress-bar">
               <div className="im-progress-line" style={{ width: `${(step / 4) * 100}%` }} />
               <span className="im-step-counter">Krok {step} z 4</span>
             </div>
 
-            {/* KROK 1: Výběr služby */}
             {step === 1 && (
               <div className="im-step-slide animate-fade-in">
                 <h2>O jaký projekt se jedná?</h2>
                 <p>Vyberte hlavní oblast, se kterou potřebujete pomoct.</p>
                 <div className="im-options-grid">
                   {['Webová stránka', 'Webová aplikace (SaaS)', 'Střih videa / Postprodukce'].map((service) => (
-                    <button 
+                    <button
                       key={service}
                       type="button"
                       className={`im-option-card ${formData.serviceType === service ? 'active' : ''}`}
@@ -119,7 +138,6 @@ const InquiryModal = ({ isOpen, onClose }) => {
               </div>
             )}
 
-            {/* KROK 2: Rozsah projektu */}
             {step === 2 && (
               <div className="im-step-slide animate-fade-in">
                 {formData.serviceType?.includes('video') || formData.serviceType?.includes('Střih') ? (
@@ -132,7 +150,7 @@ const InquiryModal = ({ isOpen, onClose }) => {
                         'YouTube video / Klasický sestřih (10-20 min)',
                         'Dlouhý dokument / Komplexní firemní video'
                       ].map((opt) => (
-                        <button 
+                        <button
                           key={opt}
                           type="button"
                           className={`im-option-card ${formData.scope === opt ? 'active' : ''}`}
@@ -153,7 +171,7 @@ const InquiryModal = ({ isOpen, onClose }) => {
                         'Menší web (Prezentace do 5 stránek)',
                         'Komplexní systém / Webová aplikace / E-shop'
                       ].map((opt) => (
-                        <button 
+                        <button
                           key={opt}
                           type="button"
                           className={`im-option-card ${formData.scope === opt ? 'active' : ''}`}
@@ -168,16 +186,15 @@ const InquiryModal = ({ isOpen, onClose }) => {
               </div>
             )}
 
-            {/* KROK 3: Budget & Termín */}
             {step === 3 && (
               <div className="im-step-slide animate-fade-in">
                 <h2>Finanční rámec a termín</h2>
                 <p>Abychom věděli, zda jsme na stejné vlně.</p>
-                
+
                 <label className="im-label">Přibližný rozpočet</label>
                 <div className="im-options-grid mini">
                   {['Méně než 10k Kč', '10k - 30k Kč', '30k - 70k Kč', '70k+ Kč'].map((b) => (
-                    <button 
+                    <button
                       key={b}
                       type="button"
                       className={`im-option-card ${formData.budget === b ? 'active' : ''}`}
@@ -193,7 +210,7 @@ const InquiryModal = ({ isOpen, onClose }) => {
                 </label>
                 <div className="im-options-grid mini">
                   {['Spěchá to (do 2 týdnů)', 'Do měsíce', 'Nespěchá (1-2 měsíce)'].map((d) => (
-                    <button 
+                    <button
                       key={d}
                       type="button"
                       className={`im-option-card ${formData.deadline === d ? 'active' : ''}`}
@@ -206,56 +223,57 @@ const InquiryModal = ({ isOpen, onClose }) => {
               </div>
             )}
 
-            {/* KROK 4: Kontaktní údaje */}
             {step === 4 && (
               <div className="im-step-slide animate-fade-in">
                 <h2>Kam vám mohu poslat nabídku?</h2>
                 <p>Zanechte mi na sebe kontakt a ozvu se vám do 24 hodin.</p>
-                
+
                 <div className="im-form-group">
-                  <input 
-                    type="text" 
-                    name="name" 
-                    placeholder="Vaše jméno / Firma" 
-                    value={formData.name} 
-                    onChange={handleInputChange} 
-                    required 
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Vaše jméno / Firma"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    disabled={isSubmitting}
+                    required
                   />
-                  <input 
-                    type="email" 
-                    name="email" 
-                    placeholder="Váš e-mail" 
-                    value={formData.email} 
-                    onChange={handleInputChange} 
-                    required 
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Váš e-mail"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    disabled={isSubmitting}
+                    required
                   />
-                  <textarea 
-                    name="note" 
-                    placeholder="Řekněte mi o projektu víc (dobrovolné)..." 
-                    value={formData.note} 
-                    onChange={handleInputChange} 
+                  <textarea
+                    name="note"
+                    placeholder="Řekněte mi o projektu víc (dobrovolné)..."
+                    value={formData.note}
+                    onChange={handleInputChange}
+                    disabled={isSubmitting}
                     rows={3}
                   />
                 </div>
               </div>
             )}
 
-            {/* Navigační tlačítka dole */}
             <div className="im-navigation-bar">
               {step > 1 && (
-                <button type="button" className="im-btn-back" onClick={prevStep}>
+                <button type="button" className="im-btn-back" onClick={prevStep} disabled={isSubmitting}>
                   <ArrowLeft size={16} /> Zpět
                 </button>
               )}
-              
+
               {step < 4 ? (
-                <button 
+                <button
                   type="button"
-                  className="im-btn-next" 
+                  className="im-btn-next"
                   onClick={nextStep}
                   disabled={
-                    (step === 1 && !formData.serviceType) || 
-                    (step === 2 && !formData.scope) || 
+                    (step === 1 && !formData.serviceType) ||
+                    (step === 2 && !formData.scope) ||
                     (step === 3 && (!formData.budget || !formData.deadline))
                   }
                 >
@@ -263,20 +281,28 @@ const InquiryModal = ({ isOpen, onClose }) => {
                   <ArrowRight size={16} />
                 </button>
               ) : (
-                <button 
+                <button
                   type="button"
-                  className="im-btn-submit" 
+                  className="im-btn-submit"
                   onClick={handleSubmit}
-                  disabled={!formData.name || !formData.email}
+                  disabled={!formData.name || !formData.email || isSubmitting}
                 >
-                  <span>Odeslat poptávku</span>
-                  <Send size={15} />
+                  {isSubmitting ? (
+                    <>
+                      <span>Odesílám...</span>
+                      <Loader2 size={15} className="im-spinner" />
+                    </>
+                  ) : (
+                    <>
+                      <span>Odeslat poptávku</span>
+                      <Send size={15} />
+                    </>
+                  )}
                 </button>
               )}
             </div>
           </div>
         ) : (
-          /* Úspěšná obrazovka */
           <div className="im-success-screen animate-scale-up">
             <CheckCircle2 size={58} className="success-icon" />
             <h2>Poptávka úspěšně odeslána!</h2>
@@ -288,7 +314,6 @@ const InquiryModal = ({ isOpen, onClose }) => {
             </button>
           </div>
         )}
-
       </div>
     </div>
   );

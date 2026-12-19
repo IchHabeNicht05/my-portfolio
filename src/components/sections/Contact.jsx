@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Copy, Check } from 'lucide-react';
 import ScrollReveal from '../ui/RevealOnScroll';
 import emailjs from '@emailjs/browser';
 import './Contact.css';
@@ -13,6 +13,7 @@ const Contact = () => {
   });
   
   const [status, setStatus] = useState(null);
+  const [emailCopied, setEmailCopied] = useState(false);
 
   const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID;
@@ -20,6 +21,16 @@ const Contact = () => {
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('martin.habenicht05@gmail.com');
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch (err) {
+      console.error('Kopírování selhalo:', err);
+    }
   };
 
   const handleSubmit = (e) => {
@@ -39,7 +50,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="contact-section" id="kontakt">
+    <section className="contact-section" id="contact">
       {/* Ambientní fialovo-jantarová záře */}
       <div className="contact-ambient-glow" />
 
@@ -48,7 +59,6 @@ const Contact = () => {
         {/* HLAVIČKA SEKCE */}
         <ScrollReveal direction="up" delay={0.1}>
           <div className="contact-header-pro">
-            
             <h2 className="contact-title-pro">
               Máte projekt? <span className="ember-text-gradient">Napište mi</span>
             </h2>
@@ -64,15 +74,28 @@ const Contact = () => {
             
             {/* LEVÝ SLOUPEC - INFO KARTY */}
             <div className="contact-info-pro">
-              <a href="mailto:martin.habenicht05@gmail.com" className="contact-info-card">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="contact-info-card"
+                style={{ width: '100%', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit' }}
+                aria-label="Zkopírovat e-mailovou adresu"
+              >
                 <div className="info-icon-box">
-                  <Mail size={22} />
+                  {emailCopied ? <Check size={22} /> : <Mail size={22} />}
                 </div>
-                <div className="info-text-box">
-                  <span className="info-label">Email</span>
+                <div className="info-text-box" style={{ flex: 1 }}>
+                  <span className="info-label">
+                    {emailCopied ? 'Zkopírováno do schránky!' : 'Email (klikni pro zkopírování)'}
+                  </span>
                   <p className="info-value">martin.habenicht05@gmail.com</p>
                 </div>
-              </a>
+                {emailCopied ? (
+                  <Check size={16} style={{ color: '#4ade80', flexShrink: 0 }} />
+                ) : (
+                  <Copy size={16} style={{ color: 'var(--text-muted, #94a3b8)', flexShrink: 0 }} />
+                )}
+              </button>
 
               <a href="tel:+420731530843" className="contact-info-card">
                 <div className="info-icon-box">

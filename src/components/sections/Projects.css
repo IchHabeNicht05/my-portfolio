@@ -422,3 +422,46 @@
     white-space: nowrap;
   }
 }
+
+/* Počet projektů v záložce */
+.tab-count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  transition: all 0.25s ease;
+}
+
+.tab-btn-pro.active .tab-count-pill {
+  background: rgba(255, 122, 89, 0.22);
+  color: #ffb09c;
+}
+
+/* Plynulý přechod při přepnutí záložky */
+.projects-tab-panel {
+  animation: tabPanelFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tabPanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Taktilní skleněná horní hrana (Raycast efekt) */
+.featured-card-pro,
+.project-card-pro {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.featured-card-pro:hover,
+.project-card-pro:hover {
+  border-top-color: rgba(255, 122, 89, 0.35);
+}

@@ -301,6 +301,42 @@
   }
 }
 
+.nav-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  color: var(--text-muted, #94a3b8);
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono, monospace);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-cmd-btn kbd {
+  font-family: inherit;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.nav-cmd-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 122, 89, 0.12);
+  border-color: rgba(255, 122, 89, 0.35);
+}
+
+@media (max-width: 768px) {
+  .nav-cmd-btn kbd {
+    display: none;
+  }
+  .nav-cmd-btn {
+    padding: 7px;
+  }
+}
+
 /* Úprava responzivity pro zobrazení hamburgeru */
 @media (max-width: 1024px) {
   .mobile-toggle {

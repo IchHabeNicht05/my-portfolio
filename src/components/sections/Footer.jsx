@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import './Footer.css';
 import { Github, Linkedin, ArrowUp, Mail } from 'lucide-react';
+import CopyEmailButton from '../ui/CopyEmailButton';
 
 const Footer = () => {
   const location = useLocation();
@@ -36,10 +37,14 @@ const Footer = () => {
             Máte nápad na projekt? <br/>
             <span className="ember-text-gradient">Pojďme ho realizovat.</span>
           </h2>
-          <a href="mailto:martin.habenicht05@gmail.com" className="btn-footer-cta">
-            <Mail size={18} />
-            <span>Napište mi e-mail</span>
-          </a>
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <a href="mailto:martin.habenicht05@gmail.com" className="btn-footer-cta">
+              <Mail size={18} />
+              <span>Napište mi e-mail</span>
+            </a>
+            <CopyEmailButton email="martin.habenicht05@gmail.com" />
+          </div>
         </div>
 
         {/* PROSTŘEDNÍ NAVIGAČNÍ LIŠTA */}

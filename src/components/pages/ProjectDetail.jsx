@@ -1,10 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion'; // 1. IMPORT FRAMER MOTION
-import { 
-  ArrowLeft, Github, CheckCircle, Code2, Briefcase, 
-  LayoutTemplate, Clock, Maximize, Cpu, Youtube, Lock 
+import { motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Github,
+  CheckCircle,
+  Code2,
+  Briefcase,
+  LayoutTemplate,
+  Clock,
+  Maximize,
+  Cpu,
+  Youtube,
+  Lock
 } from 'lucide-react';
 import { ProjectsData } from '../../data/projectsData';
 import DeviceShowcase from '../sections/DeviceShowcase';
@@ -14,10 +24,10 @@ import './ProjectDetail.css';
 // Konfigurace plynulých animací
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } 
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
   }
 };
 
@@ -32,11 +42,15 @@ const staggerContainer = {
 const ProjectDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const project = ProjectsData.find(p => 
-    p.id?.toString() === id?.toString() || 
-    p.liveLink?.includes(id) || 
-    p.slug === id
+
+  const currentIndex = ProjectsData.findIndex(
+    (p) => p.slug === id || String(p.id) === String(id)
   );
+  const project = currentIndex !== -1 ? ProjectsData[currentIndex] : null;
+  const nextProject =
+    currentIndex !== -1
+      ? ProjectsData[(currentIndex + 1) % ProjectsData.length]
+      : null;
 
   const [cookieConsent, setCookieConsent] = useState(
     localStorage.getItem('cookieConsent') === 'accepted'
@@ -72,14 +86,14 @@ const ProjectDetail = () => {
   return (
     <section className="pd-section">
       <div className="pd-bg-glow" />
-      
-      <motion.div 
+
+      <motion.div
         className="pd-container relative-z"
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
       >
-        
+
         {/* NAVIGACE ZPĚT */}
         <motion.div className="pd-top-bar" variants={fadeInUp}>
           <button onClick={() => navigate(-1)} className="btn-back-ghost">
@@ -93,10 +107,10 @@ const ProjectDetail = () => {
             <div className="pd-hero-visual">
               {cookieConsent ? (
                 <div className="pd-video-wrapper">
-                  <iframe 
-                    src={project.videoUrl} 
+                  <iframe
+                    src={project.videoUrl}
                     title={project.title}
-                    frameBorder="0" 
+                    frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
@@ -122,7 +136,7 @@ const ProjectDetail = () => {
               )}
             </div>
           ) : project.hasMultiDevice ? (
-            <DeviceShowcase 
+            <DeviceShowcase
               desktopImg={project.desktopImg || project.image}
               tabletImg={project.tabletImg || project.image}
               mobileImg={project.mobileImg || project.image}
@@ -139,7 +153,7 @@ const ProjectDetail = () => {
 
         {/* LAYOUT GRID */}
         <div className="pd-layout-grid">
-          
+
           {/* HLAVNÍ OBSAH */}
           <motion.div className="pd-main-content" variants={fadeInUp}>
             <div className="pd-header-meta">
@@ -147,7 +161,7 @@ const ProjectDetail = () => {
             </div>
             <h1 className="pd-title">{project.title}</h1>
             <p className="pd-short-desc">{project.shortDesc}</p>
-            
+
             <div className="pd-divider" />
 
             {/* VIDEO SPECIFIKACE */}
@@ -170,7 +184,7 @@ const ProjectDetail = () => {
 
             <div className="pd-text-block">
               <h3>
-                <LayoutTemplate size={22} className="title-icon" /> 
+                <LayoutTemplate size={22} className="title-icon" />
                 {isVideo ? 'O videu a konceptu' : 'Úvod a Výzva'}
               </h3>
               <p>{project.challenge}</p>
@@ -178,7 +192,7 @@ const ProjectDetail = () => {
 
             <div className="pd-text-block">
               <h3>
-                <CheckCircle size={22} className="title-icon" /> 
+                <CheckCircle size={22} className="title-icon" />
                 {isVideo ? 'Postprodukce' : 'Moje Řešení'}
               </h3>
               <p>{project.solution}</p>
@@ -189,8 +203,8 @@ const ProjectDetail = () => {
                 <h3>Použité techniky</h3>
                 <div className="pd-features-grid">
                   {project.features.map((feature, i) => (
-                    <motion.div 
-                      key={i} 
+                    <motion.div
+                      key={i}
                       className="pd-feature-card"
                       whileHover={{ y: -3, transition: { duration: 0.2 } }}
                     >
@@ -209,7 +223,7 @@ const ProjectDetail = () => {
           <motion.div className="pd-sidebar" variants={fadeInUp}>
             <div className="pd-sticky-card">
               <h3 className="pd-sidebar-title">Detaily projektu</h3>
-              
+
               <div className="pd-meta-item">
                 <div className="pd-meta-icon"><Briefcase size={18} /></div>
                 <div>
@@ -256,6 +270,28 @@ const ProjectDetail = () => {
           </motion.div>
 
         </div>
+
+        {/* KARTA DALŠÍHO PROJEKTU */}
+        {nextProject && (
+          <motion.div
+            className="next-project-card"
+            variants={fadeInUp}
+            onClick={() => {
+              navigate(`/project/${nextProject.slug || nextProject.id}`);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
+            <div className="next-project-meta">
+              <span className="next-project-eyebrow">Další případová studie</span>
+              <h3>{nextProject.title}</h3>
+              <p>{nextProject.category}</p>
+            </div>
+            <div className="arrow-circle-pro">
+              <ArrowRight size={18} />
+            </div>
+          </motion.div>
+        )}
+
       </motion.div>
     </section>
   );
