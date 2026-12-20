@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Send, Loader2 } from 'lucide-react';
+import { sendToDiscord } from '../../utils/sendToDiscord';
 import './InquiryModal.css';
 
 const InquiryModal = ({ isOpen, onClose }) => {
@@ -68,38 +69,26 @@ const InquiryModal = ({ isOpen, onClose }) => {
     if (isSubmitting) return;
     setIsSubmitting(true);
 
-    const discordMessage = {
-      embeds: [{
-        title: "💼 Nová poptávka z portfolia!",
-        color: 16743001,
-        fields: [
-          { name: "👤 Jméno", value: formData.name, inline: true },
-          { name: "✉️ Email", value: formData.email, inline: true },
-          { name: "🛠️ Služba", value: formData.serviceType },
-          { name: "📐 Rozsah projektu", value: formData.scope },
-          { name: "💰 Budget", value: formData.budget, inline: true },
-          { name: "📅 Termín", value: formData.deadline, inline: true },
-          { name: "📝 Poznámka", value: formData.note || "Žádná" }
-        ],
-        timestamp: new Date()
-      }]
-    };
-
     try {
-      const response = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(discordMessage)
+      await sendToDiscord({
+        title: '💼 Nová poptávka z portfolia (Průvodce)',
+        color: 16743001, // #ff7a59
+        fields: [
+          { name: '👤 Jméno', value: formData.name, inline: true },
+          { name: '✉️ Email', value: formData.email, inline: true },
+          { name: '🛠️ Služba', value: formData.serviceType },
+          { name: '📐 Rozsah projektu', value: formData.scope },
+          { name: '💰 Budget', value: formData.budget, inline: true },
+          { name: '📅 Termín', value: formData.deadline, inline: true },
+          { name: '📝 Poznámka', value: formData.note || 'Žádná' },
+        ],
+        footer: 'Zdroj: InquiryModal (Navbar)',
       });
-
-      if (!response.ok) {
-        throw new Error('Chyba při odesílání na server');
-      }
 
       setSubmitted(true);
     } catch (error) {
-      console.error("Chyba při odesílání poptávky", error);
-      alert("Něco se nepovedlo, zkuste to prosím znovu.");
+      console.error('Chyba při odesílání poptávky:', error);
+      alert('Něco se nepovedlo, zkuste to prosím znovu.');
     } finally {
       setIsSubmitting(false);
     }

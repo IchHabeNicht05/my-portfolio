@@ -2,22 +2,19 @@
    SERVICE DETAIL - RAYCAST TACTILE EMBER STYLE
    ============================================================ */
 
-:root {
-  --ember-primary: #ff7a59;
-  --ember-glow: rgba(255, 122, 89, 0.35);
+.sd-section {
+  --ember-primary: var(--ember-primary, #ff7a59);
   --sd-bg-dark: #080b12;
   --sd-glass: rgba(15, 23, 42, 0.82);
   --sd-border: rgba(255, 255, 255, 0.08);
   --sd-text-muted: #94a3b8;
-}
 
-.sd-section {
   min-height: 100vh;
   padding: 130px 0 100px;
   position: relative;
   background-color: var(--sd-bg-dark);
   color: #f8fafc;
-  overflow: hidden;
+  overflow-x: clip;
   font-family: inherit;
 }
 
@@ -39,10 +36,15 @@
   padding: 0 24px;
 }
 
-.relative-z { position: relative; z-index: 10; }
+.relative-z {
+  position: relative;
+  z-index: 10;
+}
 
 /* --- TOP BAR (Zpět) --- */
-.sd-top-bar { margin-bottom: 40px; }
+.sd-top-bar {
+  margin-bottom: 40px;
+}
 
 .btn-back-ghost {
   display: inline-flex;
@@ -52,6 +54,8 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
   transition: all 0.25s ease;
   padding: 10px 20px;
   border-radius: 100px;
@@ -85,7 +89,7 @@
   gap: 8px;
   background: rgba(255, 122, 89, 0.12);
   border: 1px solid rgba(255, 122, 89, 0.25);
-  color: var(--ember-primary);
+  color: var(--ember-primary, #ff7a59);
   padding: 6px 16px;
   border-radius: 100px;
   font-size: 0.75rem;
@@ -97,7 +101,7 @@
 }
 
 .sd-badge-icon {
-  color: var(--ember-primary);
+  color: var(--ember-primary, #ff7a59);
 }
 
 .sd-title {
@@ -111,7 +115,7 @@
 
 .sd-subtitle {
   font-size: 1.25rem;
-  color: var(--ember-primary);
+  color: var(--ember-primary, #ff7a59);
   font-weight: 600;
   margin-bottom: 36px;
   line-height: 1.6;
@@ -151,7 +155,7 @@
 }
 
 .sparkle-icon {
-  color: var(--ember-primary);
+  color: var(--ember-primary, #ff7a59);
   filter: drop-shadow(0 0 8px rgba(255, 122, 89, 0.3));
 }
 
@@ -164,6 +168,7 @@
 .sd-feature-card {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--sd-border);
+  border-top-color: rgba(255, 255, 255, 0.12);
   padding: 18px 20px;
   border-radius: 16px;
   display: flex;
@@ -182,11 +187,12 @@
   transform: translateY(-2px);
   background: rgba(255, 122, 89, 0.05);
   border-color: rgba(255, 122, 89, 0.25);
+  border-top-color: rgba(255, 122, 89, 0.4);
 }
 
 .sd-check-circle {
   background: rgba(255, 122, 89, 0.12);
-  color: var(--ember-primary);
+  color: var(--ember-primary, #ff7a59);
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -208,9 +214,10 @@
 .sd-sticky-card {
   background: var(--sd-glass);
   border: 1px solid var(--sd-border);
+  border-top-color: rgba(255, 255, 255, 0.14);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 
+  box-shadow:
     0 30px 70px -15px rgba(0, 0, 0, 0.6),
     inset 1px 1px 0px rgba(255, 255, 255, 0.08);
   -webkit-backdrop-filter: blur(16px);
@@ -242,7 +249,9 @@
   letter-spacing: -0.02em;
 }
 
-.sd-form-wrapper { padding: 32px; }
+.sd-form-wrapper {
+  padding: 32px;
+}
 
 .sd-form-title {
   font-size: 1.35rem;
@@ -277,7 +286,8 @@
   font-family: var(--font-mono, monospace);
 }
 
-.sd-input, .sd-textarea {
+.sd-input,
+.sd-textarea {
   width: 100%;
   padding: 14px 18px;
   background: rgba(15, 23, 42, 0.5);
@@ -299,35 +309,53 @@
   line-height: 1.6;
 }
 
-.sd-input::placeholder, 
+.sd-input::placeholder,
 .sd-textarea::placeholder {
   color: #475569;
   font-weight: 500;
 }
 
-.sd-input:hover, .sd-textarea:hover {
+.sd-input:hover,
+.sd-textarea:hover {
   background: rgba(15, 23, 42, 0.7);
   border-color: rgba(255, 255, 255, 0.18);
 }
 
-.sd-input:focus, .sd-textarea:focus {
-  border-color: var(--ember-primary);
+.sd-input:focus,
+.sd-textarea:focus {
+  border-color: var(--ember-primary, #ff7a59);
   background: rgba(15, 23, 42, 0.85);
-  box-shadow: 
-    0 0 0 3px rgba(255, 122, 89, 0.18), 
+  box-shadow:
+    0 0 0 3px rgba(255, 122, 89, 0.18),
     inset 0 2px 4px rgba(0, 0, 0, 0.3);
   transform: translateY(-1px);
 }
 
 .sd-form-group:focus-within label {
-  color: var(--ember-primary);
+  color: var(--ember-primary, #ff7a59);
   transform: translateX(3px);
 }
 
-.sd-input:disabled, .sd-textarea:disabled {
+.sd-input:disabled,
+.sd-textarea:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   filter: grayscale(1);
+}
+
+/* INLINE CHYBOVÁ HLÁŠKA */
+.sd-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 /* TLAČÍTKO - TACTILE BUTTON */
@@ -336,7 +364,7 @@
   height: 52px;
   border-radius: 100px;
   border: none;
-  background: linear-gradient(135deg, var(--ember-primary) 0%, #e05230 100%);
+  background: linear-gradient(135deg, var(--ember-primary, #ff7a59) 0%, #e05230 100%);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.95rem;
@@ -386,27 +414,82 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--sd-bg-dark);
+  background-color: #080b12;
   color: #ffffff;
   gap: 20px;
 }
 
-/* --- LIGHT MODE REZERVACE --- */
-body.light-mode .sd-section { background-color: #f8fafc; color: #0f172a; }
-body.light-mode .sd-sticky-card { background: rgba(255, 255, 255, 0.85); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
-body.light-mode .sd-input, body.light-mode .sd-textarea { background: #f1f5f9; color: #020617; border-color: rgba(0,0,0,0.1); }
-body.light-mode .sd-feature-card { background: #ffffff; color: #020617; }
-body.light-mode .sd-title { color: #0f172a; }
+/* --- LIGHT MODE --- */
+body.light-mode .sd-section {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+body.light-mode .sd-sticky-card {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .sd-input,
+body.light-mode .sd-textarea {
+  background: #f1f5f9;
+  color: #020617;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .sd-feature-card {
+  background: #ffffff;
+  color: #020617;
+}
+
+body.light-mode .sd-title,
+body.light-mode .sd-text-content h3,
+body.light-mode .sd-section-title,
+body.light-mode .sd-form-title,
+body.light-mode .sd-price {
+  color: #0f172a;
+}
+
+body.light-mode .btn-back-ghost {
+  color: #334155;
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .btn-back-ghost:hover {
+  color: #0f172a;
+}
 
 /* RESPONZIVITA */
 @media (max-width: 1100px) {
-  .sd-layout-grid { grid-template-columns: 1fr; gap: 50px; }
-  .sd-sidebar-column { position: static; max-width: 580px; margin: 0 auto; width: 100%; }
-  .sd-title { font-size: 2.5rem; }
+  .sd-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .sd-sidebar-column {
+    position: static;
+    max-width: 580px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .sd-title {
+    font-size: 2.5rem;
+  }
 }
 
 @media (max-width: 600px) {
-  .sd-features-grid { grid-template-columns: 1fr; }
-  .sd-price { font-size: 2rem; }
-  .sd-form-wrapper, .sd-price-banner { padding: 24px; }
+  .sd-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sd-price {
+    font-size: 2rem;
+  }
+
+  .sd-form-wrapper,
+  .sd-price-banner {
+    padding: 24px;
+  }
 }

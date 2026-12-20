@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion'; // 1. IMPORT FRAMER MOTION
-import emailjs from '@emailjs/browser';
-import { ArrowLeft, Check, Mail, Loader2, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowLeft, Check, Mail, Loader2, Sparkles, AlertCircle } from 'lucide-react';
 import { ServicesData } from '../../data/servicesData';
+import { sendToDiscord } from '../../utils/sendToDiscord';
 import './ServiceDetail.css';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } 
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
   }
 };
 
@@ -26,79 +26,95 @@ const staggerContainer = {
 
 const ServiceDetail = () => {
   const { id } = useParams();
-  const service = ServicesData.find(s => s.id === id);
+  const navigate = useNavigate();
+  const service = ServicesData.find((s) => s.id === id);
 
-  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID;
-  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-  const [userName, setUserName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [emailStatus, setEmailStatus] = useState("idle");
+  const [userName, setUserName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [emailStatus, setEmailStatus] = useState('idle'); // idle | sending | success | error
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
+  const handleBackToServices = () => {
+    navigate('/', { state: { scrollTo: 'services' } });
+  };
+
   if (!service) {
     return (
       <div className="sd-not-found">
         <h2 className="sd-title">Služba nenalezena</h2>
-        <Link to="/" className="btn-back-ghost">
-          <ArrowLeft size={16} /> Zpět na hlavní stránku
-        </Link>
+        <button type="button" onClick={handleBackToServices} className="btn-back-ghost">
+          <ArrowLeft size={16} /> Zpět na služby
+        </button>
       </div>
     );
   }
 
-  const handleSendInquiry = async () => {
-    if (!userName.trim()) { alert("Prosím vyplňte vaše jméno."); return; }
-    if (!email || !email.includes("@")) { alert("Prosím vyplňte platný email."); return; }
-    if (!message) { alert("Prosím napište zprávu."); return; }
+  const handleSendInquiry = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
 
-    setEmailStatus("sending");
+    if (!userName.trim()) {
+      setErrorMsg('Prosím vyplňte vaše jméno.');
+      return;
+    }
+    if (!email.trim() || !email.includes('@')) {
+      setErrorMsg('Prosím vyplňte platný e-mail.');
+      return;
+    }
+    if (!message.trim()) {
+      setErrorMsg('Prosím napište zprávu s detaily projektu.');
+      return;
+    }
 
-    const fullMessage = `ZÁJEM O SLUŽBU: ${service.title}\n\nOd: ${userName}\nZpráva:\n${message}`;
-    
-    const templateParams = { 
-      user_email: email, 
-      user_name: userName,
-      message: fullMessage,
-      service_title: service.title
-    };
+    setEmailStatus('sending');
 
     try {
-      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
-      setEmailStatus("success");
+      await sendToDiscord({
+        title: `🛠️ Poptávka služby: ${service.title}`,
+        color: 3891199, // #3b5fff (odlišení od ostatních formulářů)
+        fields: [
+          { name: '👤 Jméno', value: userName, inline: true },
+          { name: '✉️ Email', value: email, inline: true },
+          { name: '💰 Cena služby', value: service.price || 'Neuvedena', inline: true },
+          { name: '📝 Zpráva', value: message },
+        ],
+        footer: `Zdroj: ServiceDetail (${service.id})`,
+      });
+
+      setEmailStatus('success');
+      setErrorMsg('');
     } catch (error) {
-      console.error(error);
-      setEmailStatus("error");
+      console.error('Discord Error:', error);
+      setEmailStatus('error');
+      setErrorMsg('Nepodařilo se odeslat zprávu. Zkuste to prosím znovu.');
+      setTimeout(() => setEmailStatus('idle'), 4000);
     }
   };
+
+  const isDisabled = emailStatus === 'success' || emailStatus === 'sending';
 
   return (
     <section className="sd-section">
       <div className="sd-bg-glow" />
-      
-      <motion.div 
+
+      <motion.div
         className="sd-container relative-z"
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
       >
-        
-        {/* NAVIGACE ZPĚT */}
         <motion.div className="sd-top-bar" variants={fadeInUp}>
-          <Link to="/" className="btn-back-ghost">
+          <button type="button" onClick={handleBackToServices} className="btn-back-ghost">
             <ArrowLeft size={16} /> Zpět na služby
-          </Link>
+          </button>
         </motion.div>
 
-        {/* DVOU-SLOUPCOVÝ LAYOUT */}
         <div className="sd-layout-grid">
-          
-          {/* LEVÝ SLOUPEC: Informace */}
           <motion.div className="sd-content-column" variants={fadeInUp}>
             <div className="sd-header-badge">
               <service.icon size={18} className="sd-badge-icon" />
@@ -106,8 +122,8 @@ const ServiceDetail = () => {
             </div>
 
             <h1 className="sd-title">{service.title}</h1>
-            <h2 className="sd-subtitle">{service.desc}</h2>
-            
+            <p className="sd-subtitle">{service.desc}</p>
+
             <div className="sd-divider" />
 
             <div className="sd-text-content">
@@ -121,8 +137,8 @@ const ServiceDetail = () => {
               </h3>
               <div className="sd-features-grid">
                 {service.features.map((feature, i) => (
-                  <motion.div 
-                    key={i} 
+                  <motion.div
+                    key={i}
                     className="sd-feature-card"
                     whileHover={{ y: -3, transition: { duration: 0.2 } }}
                   >
@@ -136,77 +152,107 @@ const ServiceDetail = () => {
             </div>
           </motion.div>
 
-          {/* PRAVÝ SLOUPEC: Sticky formulář a cena */}
           <motion.div className="sd-sidebar-column" variants={fadeInUp}>
             <div className="sd-sticky-card">
-              
               <div className="sd-price-banner">
                 <span className="sd-price-label">Předpokládaná cena</span>
                 <span className="sd-price">{service.price}</span>
               </div>
 
-              <div className="sd-form-wrapper">
+              <form className="sd-form-wrapper" onSubmit={handleSendInquiry} noValidate>
                 <h3 className="sd-form-title">Poptat tuto službu</h3>
-                <p className="sd-form-subtitle">Napište mi detaily a obratem se vám ozvu s dalším postupem.</p>
-                
+                <p className="sd-form-subtitle">
+                  Napište mi detaily a obratem se vám ozvu s dalším postupem.
+                </p>
+
                 <div className="sd-form-group">
                   <label htmlFor="sd_name">Vaše Jméno</label>
-                  <input 
+                  <input
                     id="sd_name"
                     name="user_name"
-                    type="text" 
-                    placeholder="Jan Novák" 
+                    type="text"
+                    placeholder="Jan Novák"
                     className="sd-input"
                     value={userName}
-                    onChange={(e) => setUserName(e.target.value)}
-                    disabled={emailStatus === "success" || emailStatus === "sending"}
+                    onChange={(e) => {
+                      setUserName(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    disabled={isDisabled}
                   />
                 </div>
 
                 <div className="sd-form-group">
                   <label htmlFor="sd_email">Váš Email</label>
-                  <input 
+                  <input
                     id="sd_email"
                     name="user_email"
-                    type="email" 
-                    placeholder="vas@email.cz" 
+                    type="email"
+                    placeholder="vas@email.cz"
                     className="sd-input"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={emailStatus === "success" || emailStatus === "sending"}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    disabled={isDisabled}
                   />
                 </div>
-                
+
                 <div className="sd-form-group">
                   <label htmlFor="sd_message">Detail projektu / Zpráva</label>
-                  <textarea 
+                  <textarea
                     id="sd_message"
                     name="message"
-                    rows="4" 
-                    placeholder={`Dobrý den, mám zájem o ${service.title}...`} 
+                    rows="4"
+                    placeholder={`Dobrý den, mám zájem o ${service.title}...`}
                     className="sd-textarea"
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    disabled={emailStatus === "success" || emailStatus === "sending"}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    disabled={isDisabled}
                   />
                 </div>
-                
-                <motion.button 
-                   className={`btn-submit ${emailStatus}`}
-                   onClick={handleSendInquiry}
-                   disabled={emailStatus === "success" || emailStatus === "sending"}
-                   whileTap={{ scale: 0.98 }}
-                >
-                  {emailStatus === "idle" && <><span>Odeslat poptávku</span> <Mail size={18} /></>}
-                  {emailStatus === "sending" && <><span>Odesílám...</span> <Loader2 size={18} className="sd-spin" /></>}
-                  {emailStatus === "success" && <><span>Odesláno</span> <Check size={18} /></>}
-                  {emailStatus === "error" && <><span>Chyba, zkuste to znovu</span></>}
-                </motion.button>
-              </div>
 
+                {errorMsg && (
+                  <div className="sd-error-banner" role="alert">
+                    <AlertCircle size={15} />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                <motion.button
+                  type="submit"
+                  className={`btn-submit ${emailStatus}`}
+                  disabled={isDisabled}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  {emailStatus === 'idle' && (
+                    <>
+                      <span>Odeslat poptávku</span> <Mail size={18} />
+                    </>
+                  )}
+                  {emailStatus === 'sending' && (
+                    <>
+                      <span>Odesílám...</span> <Loader2 size={18} className="sd-spin" />
+                    </>
+                  )}
+                  {emailStatus === 'success' && (
+                    <>
+                      <span>Odesláno</span> <Check size={18} />
+                    </>
+                  )}
+                  {emailStatus === 'error' && (
+                    <>
+                      <span>Chyba, zkuste to znovu</span>
+                    </>
+                  )}
+                </motion.button>
+              </form>
             </div>
           </motion.div>
-
         </div>
       </motion.div>
     </section>
