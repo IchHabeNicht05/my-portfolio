@@ -36,11 +36,12 @@ const Contact = () => {
     try {
       await sendToDiscord({
         title: '✉️ Nová zpráva z kontaktního formuláře',
-        color: 2278750, // #22c55e (odlišení od ostatních formulářů)
+        color: 2278750,
         fields: [
           { name: '👤 Jméno', value: formData.user_name, inline: true },
-          { name: '✉️ Email', value: formData.user_email, inline: true },
-          { name: '📝 Zpráva', value: formData.message },
+          { name: '✉️ Email', value: `\`${formData.user_email}\``, inline: true },
+          { name: '📝 Zpráva', value: `>>> ${formData.message}` },
+          { name: '⚡ Rychlá akce', value: `[Napsat odpověď na e-mail](mailto:${formData.user_email})` },
         ],
         footer: 'Zdroj: Sekce Kontakt',
       });

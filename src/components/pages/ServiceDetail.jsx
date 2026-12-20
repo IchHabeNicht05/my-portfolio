@@ -76,12 +76,13 @@ const ServiceDetail = () => {
     try {
       await sendToDiscord({
         title: `🛠️ Poptávka služby: ${service.title}`,
-        color: 3891199, // #3b5fff (odlišení od ostatních formulářů)
+        color: 3891199,
         fields: [
           { name: '👤 Jméno', value: userName, inline: true },
-          { name: '✉️ Email', value: email, inline: true },
+          { name: '✉️ Email', value: `\`${email}\``, inline: true },
           { name: '💰 Cena služby', value: service.price || 'Neuvedena', inline: true },
-          { name: '📝 Zpráva', value: message },
+          { name: '📝 Zpráva', value: `>>> ${message}` },
+          { name: '⚡ Rychlá akce', value: `[Napsat odpověď na e-mail](mailto:${email})` },
         ],
         footer: `Zdroj: ServiceDetail (${service.id})`,
       });

@@ -22,6 +22,15 @@ function isRateLimited(ip) {
   return entry.count > MAX_REQUESTS;
 }
 
+function isSafeHttpsUrl(value) {
+  try {
+    const parsed = new URL(String(value));
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
@@ -57,20 +66,44 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Invalid payload' });
   }
 
+  const safeAuthor = rawEmbed.author?.name
+    ? {
+        name: String(rawEmbed.author.name).slice(0, 256),
+        ...(isSafeHttpsUrl(rawEmbed.author.url) ? { url: rawEmbed.author.url } : {}),
+        ...(isSafeHttpsUrl(rawEmbed.author.icon_url)
+          ? { icon_url: rawEmbed.author.icon_url }
+          : {}),
+      }
+    : undefined;
+
+  const safeFooter = rawEmbed.footer?.text
+    ? {
+        text: String(rawEmbed.footer.text).slice(0, 256),
+        ...(isSafeHttpsUrl(rawEmbed.footer.icon_url)
+          ? { icon_url: rawEmbed.footer.icon_url }
+          : {}),
+      }
+    : undefined;
+
   const safePayload = {
     allowed_mentions: { parse: [] },
     embeds: [
       {
+        ...(safeAuthor ? { author: safeAuthor } : {}),
         title: String(rawEmbed.title || 'Nová poptávka').slice(0, 256),
+        ...(rawEmbed.description
+          ? { description: String(rawEmbed.description).slice(0, 4096) }
+          : {}),
         color: Number.isInteger(rawEmbed.color) ? rawEmbed.color : 16743001,
+        ...(isSafeHttpsUrl(rawEmbed.thumbnail?.url)
+          ? { thumbnail: { url: rawEmbed.thumbnail.url } }
+          : {}),
         fields: rawEmbed.fields.slice(0, 10).map((f) => ({
           name: String(f.name || 'Pole').slice(0, 256),
           value: String(f.value || 'Nevyplněno').slice(0, 1024),
           inline: Boolean(f.inline),
         })),
-        ...(rawEmbed.footer?.text
-          ? { footer: { text: String(rawEmbed.footer.text).slice(0, 256) } }
-          : {}),
+        ...(safeFooter ? { footer: safeFooter } : {}),
         timestamp: new Date().toISOString(),
       },
     ],
