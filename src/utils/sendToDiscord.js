@@ -1,4 +1,4 @@
-const BRAND_ICON = 'https://martinhabenicht.cz/logo.svg'; // pokud máš jiný soubor v /public (např. favicon.png), změň název
+const BRAND_ICON = 'https://martinhabenicht.cz/logo.png'; // pokud máš jiný soubor v /public (např. favicon.png), změň název
 
 export const sendToDiscord = async ({
   title,
