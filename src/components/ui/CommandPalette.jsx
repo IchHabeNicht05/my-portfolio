@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
@@ -50,15 +51,32 @@ const CommandPalette = ({ isOpen, onClose, onOpenInquiry }) => {
     }
   }, [isOpen]);
 
-  // Zamknout scroll stránky na pozadí, když je paleta otevřená
+  // Zamknout scroll stránky na pozadí (včetně kolečka myši a dotyku mimo seznam)
   useEffect(() => {
     if (!isOpen) return;
 
-    const originalOverflow = document.body.style.overflow;
+    const originalBodyOverflow = document.body.style.overflow;
+    const originalHtmlOverflow = document.documentElement.style.overflow;
+
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const preventBackgroundScroll = (e) => {
+      // Povolíme scrollování jen uvnitř samotného seznamu (.cmd-list)
+      if (listRef.current && listRef.current.contains(e.target)) {
+        return;
+      }
+      e.preventDefault();
+    };
+
+    window.addEventListener('wheel', preventBackgroundScroll, { passive: false });
+    window.addEventListener('touchmove', preventBackgroundScroll, { passive: false });
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      document.body.style.overflow = originalBodyOverflow;
+      document.documentElement.style.overflow = originalHtmlOverflow;
+      window.removeEventListener('wheel', preventBackgroundScroll);
+      window.removeEventListener('touchmove', preventBackgroundScroll);
     };
   }, [isOpen]);
 
@@ -169,9 +187,13 @@ const CommandPalette = ({ isOpen, onClose, onOpenInquiry }) => {
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div className="cmd-overlay" onClick={onClose}>
-      <div className="cmd-container" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="cmd-container"
+        onClick={(e) => e.stopPropagation()}
+        data-lenis-prevent
+      >
         <div className="cmd-search-bar">
           <Search size={18} className="cmd-search-icon" />
           <input
@@ -187,7 +209,7 @@ const CommandPalette = ({ isOpen, onClose, onOpenInquiry }) => {
           <kbd className="cmd-kbd-esc">ESC</kbd>
         </div>
 
-        <div className="cmd-list" ref={listRef}>
+        <div className="cmd-list" ref={listRef} data-lenis-prevent>
           {results.length === 0 ? (
             <div className="cmd-empty">Nic nenalezeno pro „{query}“.</div>
           ) : (
@@ -229,7 +251,8 @@ const CommandPalette = ({ isOpen, onClose, onOpenInquiry }) => {
           <span><kbd>ESC</kbd> zavřít</span>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
