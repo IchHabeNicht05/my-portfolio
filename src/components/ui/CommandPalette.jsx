@@ -188,7 +188,14 @@ const CommandPalette = ({ isOpen, onClose, onOpenInquiry }) => {
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="cmd-overlay" onClick={onClose}>
+    <div
+      className="cmd-overlay"
+      style={{
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
+      }}
+      onClick={onClose}
+    >
       <div
         className="cmd-container"
         onClick={(e) => e.stopPropagation()}
