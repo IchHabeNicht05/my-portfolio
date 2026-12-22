@@ -4,7 +4,7 @@
   "url": "https://martinhabenicht.cz",
   "entries": [
     {
-      "identifier": "portfolio-home",
+      "identifier": "urn:air:martinhabenicht.cz:portfolio:home",
       "displayName": "Martin.dev Portfolio",
       "type": "text/html",
       "url": "https://martinhabenicht.cz",
