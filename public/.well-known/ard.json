@@ -4,11 +4,17 @@
   "url": "https://martinhabenicht.cz",
   "entries": [
     {
-      "id": "portfolio-home",
-      "name": "Portfolio Website",
-      "type": "website",
+      "identifier": "portfolio-home",
+      "displayName": "Martin.dev Portfolio",
+      "type": "text/html",
       "url": "https://martinhabenicht.cz",
-      "description": "Main portfolio website showcasing projects, services, and contact details."
+      "description": "Main portfolio website showcasing full-stack React, TypeScript, and Node.js projects, services, and contact details.",
+      "representativeQueries": [
+        "full-stack web developer portfolio",
+        "React TypeScript Node.js developer",
+        "web application development services",
+        "frontend and backend development Czechia"
+      ]
     }
   ]
 }
