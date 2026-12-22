@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 // Pomocná komponenta pro animaci čísel při skrolování
-const AnimatedNumber = ({ value, duration = 2000 }) => {
+const AnimatedNumber = ({ value, duration = 1800 }) => {
   const [displayValue, setDisplayValue] = useState('0');
   const ref = useRef(null);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -92,7 +92,7 @@ const About = () => {
 
   return (
     <section id="about" className="about-section">
-      <div className="about-ambient-glow" />
+      <div className="about-ambient-glow" aria-hidden="true" />
 
       <ScrollReveal direction="up" delay={0.1}>
         <div className="container about-container">
@@ -237,13 +237,18 @@ const About = () => {
             </div>
           </div>
 
-          {/* STATISTIKY S ANIMACÍ ČÍSEL */}
+          {/* STATISTIKY S VYLEPŠENOU ANIMACÍ */}
           <div className="stats-wrapper-pro">
             <div className="stats-grid-pro">
-              {STATS.map((stat) => (
-                <div key={stat.id} className="stat-card-pro">
+              {STATS.map((stat, index) => (
+                <div
+                  key={stat.id}
+                  className="stat-card-pro"
+                  style={{ '--stagger': `${index * 0.08}s` }}
+                >
+                  <div className="stat-top-glow" aria-hidden="true" />
                   <h3 className="stat-num">
-                    <AnimatedNumber value={stat.number} duration={2200} />
+                    <AnimatedNumber value={stat.number} duration={1800} />
                   </h3>
                   <p className="stat-txt">{stat.label}</p>
                 </div>
