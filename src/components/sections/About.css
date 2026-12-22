@@ -25,21 +25,6 @@
   margin: 0 auto 50px;
 }
 
-.about-tag-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-color);
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.tag-icon { color: var(--ember-primary); }
-
 .about-title-pro {
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   font-weight: 700;
@@ -67,6 +52,7 @@
 .bento-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
+  border-top-color: rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-lg);
   padding: 32px;
   position: relative;
@@ -79,6 +65,7 @@
 
 .bento-card:hover {
   border-color: var(--border-hover);
+  border-top-color: rgba(255, 122, 89, 0.3);
   background: var(--bg-surface-hover);
   transform: translateY(-2px);
 }
@@ -124,6 +111,7 @@
 
 .check-icon {
   color: var(--ember-primary);
+  flex-shrink: 0;
 }
 
 .about-buttons-pro {
@@ -178,7 +166,12 @@
   padding: 22px;
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+.window-body pre {
+  margin: 0;
+  overflow-x: auto;
 }
 
 .k { color: #a855f7; }
@@ -187,6 +180,7 @@
 .p { color: #f4f4f5; }
 .s { color: #ff7a59; }
 .text-emerald { color: #27c93f; }
+.code-bold { font-weight: 700; }
 .indent { padding-left: 18px; display: block; }
 
 /* KARTA 3: LOCATION */
@@ -208,13 +202,14 @@
   padding: 12px;
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 87, 34, 0.2);
+  flex-shrink: 0;
 }
 
 /* KARTA 4: FEATURE ZERO COMPROMISE + LIGHTHOUSE */
 .bento-feature {
   grid-column: span 7;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
 }
 
@@ -225,6 +220,13 @@
   border-radius: var(--radius-md);
   border: 1px solid rgba(39, 201, 63, 0.25);
   flex-shrink: 0;
+}
+
+.feature-text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
 .feature-title-row {
@@ -243,6 +245,34 @@
   font-size: 0.72rem;
   font-family: var(--font-mono);
   font-weight: 600;
+}
+
+.lighthouse-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lighthouse-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.74rem;
+}
+
+.chip-score {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #27c93f;
+}
+
+.chip-label {
+  color: var(--text-muted);
 }
 
 .card-sub-title {
@@ -304,7 +334,10 @@
    RESPONSIVITA
    ============================================================ */
 @media (max-width: 992px) {
-  .bento-bio, .bento-code, .bento-location, .bento-feature {
+  .bento-bio,
+  .bento-code,
+  .bento-location,
+  .bento-feature {
     grid-column: span 12;
   }
   .stats-grid-pro {
@@ -324,12 +357,8 @@
   .stats-grid-pro {
     grid-template-columns: 1fr;
   }
-}
-
-.bento-card {
-  border-top-color: rgba(255, 255, 255, 0.12);
-}
-
-.bento-card:hover {
-  border-top-color: rgba(255, 122, 89, 0.3);
+  .bento-feature {
+    flex-direction: column;
+    gap: 14px;
+  }
 }

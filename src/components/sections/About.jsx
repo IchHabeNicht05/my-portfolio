@@ -2,9 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import { STATS } from '../../data/statsData';
 import ScrollReveal from '../ui/RevealOnScroll';
 import './About.css';
-import { 
-  ArrowRight, FileText, CheckCircle, 
-  Terminal, Zap, Globe, Gauge
+import {
+  ArrowRight,
+  FileText,
+  CheckCircle,
+  Terminal,
+  Globe,
+  Gauge,
 } from 'lucide-react';
 
 // Pomocná komponenta pro animaci čísel při skrolování
@@ -42,20 +46,20 @@ const AnimatedNumber = ({ value, duration = 2000 }) => {
             if (!startTime) startTime = currentTime;
             const progress = Math.min((currentTime - startTime) / duration, 1);
 
-            // Easing funkce: easeOutExpo (rychlý start, jemné dojezdy)
+            // Easing funkce: easeOutExpo (rychlý start, jemný dojezd)
             const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
             const currentNum = targetNum * easeProgress;
 
             const formattedNum = isDecimal
               ? currentNum.toFixed(decimalPlaces)
-              : Math.floor(currentNum).toString();
+              : Math.floor(currentNum).toLocaleString('cs-CZ');
 
             setDisplayValue(`${prefix}${formattedNum}${suffix}`);
 
             if (progress < 1) {
               requestAnimationFrame(animate);
             } else {
-              setDisplayValue(value); // Ujištění, že na konci zůstane přesný text
+              setDisplayValue(value); // Na konci vždy přesný původní text
             }
           };
 
@@ -73,14 +77,25 @@ const AnimatedNumber = ({ value, duration = 2000 }) => {
   return <span ref={ref}>{displayValue}</span>;
 };
 
+const LIGHTHOUSE_METRICS = [
+  { label: 'Performance', score: 100 },
+  { label: 'Accessibility', score: 100 },
+  { label: 'Best Practices', score: 100 },
+  { label: 'SEO', score: 100 },
+];
+
 const About = () => {
+  const handleScrollToContact = (e) => {
+    e.preventDefault();
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section id="about" className="about-section">
-      <div className="about-ambient-glow"></div>
-      
+      <div className="about-ambient-glow" />
+
       <ScrollReveal direction="up" delay={0.1}>
         <div className="container about-container">
-          
           <div className="about-header-center">
             <h2 className="about-title-pro">
               Architektura. <span className="ember-text-gradient">Výkon. Spolehlivost.</span>
@@ -89,7 +104,6 @@ const About = () => {
 
           {/* BENTO GRID */}
           <div className="bento-grid">
-            
             {/* KARTA 1: BIO (7 sloupců) */}
             <div className="bento-card bento-bio">
               <div>
@@ -97,7 +111,7 @@ const About = () => {
                 <p className="about-desc-pro">
                   Pomáhám firmám a startupům stavět prémiové digitální produkty. Můj přístup stojí na maximální efektivitě, čisté architektuře a striktním dodržování moderních standardů. Tvořím škálovatelné nástroje, které mají reálný dopad na váš růst.
                 </p>
-                
+
                 <div className="expertise-grid">
                   <div className="expertise-item-pro">
                     <CheckCircle size={15} className="check-icon" />
@@ -119,11 +133,20 @@ const About = () => {
               </div>
 
               <div className="about-buttons-pro">
-                <a href="#contact" className="btn-raycast-primary">
+                <a
+                  href="#contact"
+                  onClick={handleScrollToContact}
+                  className="btn-raycast-primary"
+                >
                   <span>Navázat spolupráci</span>
                   <ArrowRight size={15} />
                 </a>
-                <a href="/resume.pdf" target="_blank" rel="noreferrer" className="btn-raycast-secondary">
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-raycast-secondary"
+                >
                   <FileText size={15} />
                   <span>Stáhnout CV</span>
                 </a>
@@ -135,9 +158,9 @@ const About = () => {
               <div className="code-window">
                 <div className="window-header">
                   <div className="window-dots">
-                    <span className="dot dot-red"></span>
-                    <span className="dot dot-yellow"></span>
-                    <span className="dot dot-green"></span>
+                    <span className="dot dot-red" />
+                    <span className="dot dot-yellow" />
+                    <span className="dot dot-green" />
                   </div>
                   <div className="window-title">
                     <Terminal size={12} />
@@ -147,13 +170,29 @@ const About = () => {
                 <div className="window-body">
                   <pre>
                     <code>
-                      <span className="k font-bold">export const</span> <span className="f">LighthouseScore</span> = <span className="b">{`{`}</span>{'\n'}
-                      <span className="indent"><span className="p">performance:</span> <span className="s font-bold text-emerald">100</span>,</span>{'\n'}
-                      <span className="indent"><span className="p">accessibility:</span> <span className="s font-bold text-emerald">100</span>,</span>{'\n'}
-                      <span className="indent"><span className="p">best_practices:</span> <span className="s font-bold text-emerald">100</span>,</span>{'\n'}
-                      <span className="indent"><span className="p">seo:</span> <span className="s font-bold text-emerald">100</span>,</span>{'\n'}
-                      <span className="indent"><span className="p">agentic_browsing:</span> <span className="s">'3/3'</span></span>{'\n'}
-                      <span className="b">{`}`}</span>;
+                      <span className="k code-bold">export const</span>{' '}
+                      <span className="f">LighthouseScore</span> = <span className="b">{'{'}</span>
+                      <span className="indent">
+                        <span className="p">performance:</span>{' '}
+                        <span className="s code-bold text-emerald">100</span>,
+                      </span>
+                      <span className="indent">
+                        <span className="p">accessibility:</span>{' '}
+                        <span className="s code-bold text-emerald">100</span>,
+                      </span>
+                      <span className="indent">
+                        <span className="p">best_practices:</span>{' '}
+                        <span className="s code-bold text-emerald">100</span>,
+                      </span>
+                      <span className="indent">
+                        <span className="p">seo:</span>{' '}
+                        <span className="s code-bold text-emerald">100</span>,
+                      </span>
+                      <span className="indent">
+                        <span className="p">agentic_browsing:</span>{' '}
+                        <span className="s">&apos;3/3&apos;</span>
+                      </span>
+                      <span className="b">{'}'}</span>;
                     </code>
                   </pre>
                 </div>
@@ -174,21 +213,28 @@ const About = () => {
             </div>
 
             {/* KARTA 4: ZERO COMPROMISE + LIGHTHOUSE METRIKY (7 sloupců) */}
-            <div className="bento-card bento-feature bento-lighthouse-feature">
-              <div className="feature-icon-box lighthouse-icon-box">
+            <div className="bento-card bento-feature">
+              <div className="lighthouse-icon-box">
                 <Gauge size={20} />
               </div>
               <div className="feature-text-content">
                 <div className="feature-title-row">
                   <h4 className="card-sub-title">Zero Compromise Standard</h4>
-                  <span className="lighthouse-mini-pill">4x 100% Google Lighthouse</span>
+                  <span className="lighthouse-mini-pill">4× 100 Google Lighthouse</span>
                 </div>
                 <p className="card-sub-desc">
-                  Nekompromisní rychlost načtení do 0.3s, 0ms render-blocking a 100% skóre přístupnosti i SEO na všech projektech.
+                  Rychlost načtení do 0.3s, 0ms render-blocking a maximální skóre přístupnosti i SEO.
                 </p>
+                <div className="lighthouse-badges-row">
+                  {LIGHTHOUSE_METRICS.map((m) => (
+                    <span key={m.label} className="lighthouse-metric-chip">
+                      <span className="chip-score">{m.score}</span>
+                      <span className="chip-label">{m.label}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-
           </div>
 
           {/* STATISTIKY S ANIMACÍ ČÍSEL */}
@@ -204,7 +250,6 @@ const About = () => {
               ))}
             </div>
           </div>
-
         </div>
       </ScrollReveal>
     </section>
