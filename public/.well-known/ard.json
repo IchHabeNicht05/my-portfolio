@@ -2,8 +2,10 @@
   "name": "Martin.dev Portfolio",
   "description": "Full-Stack web developer specializing in React, TypeScript, and Node.js.",
   "url": "https://martinhabenicht.cz",
-  "resources": [
+  "entries": [
     {
+      "id": "portfolio-home",
+      "name": "Portfolio Website",
       "type": "website",
       "url": "https://martinhabenicht.cz",
       "description": "Main portfolio website showcasing projects, services, and contact details."
